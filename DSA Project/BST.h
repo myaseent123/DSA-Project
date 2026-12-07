@@ -7,13 +7,11 @@ struct TreeNode
     TreeNode* left;
     TreeNode* right;
 };
-
 class BST
 {
 private:
     TreeNode* root;
-
-    TreeNode* insert(TreeNode* node, int id)
+    TreeNode* insert(TreeNode* node, int id)\
     {
         if (node == NULL)
         {
