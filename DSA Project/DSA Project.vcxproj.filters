@@ -29,7 +29,7 @@
     <ClInclude Include="BST.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Queue.h">
+    <ClInclude Include="PermitQueue.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

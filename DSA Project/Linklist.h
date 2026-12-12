@@ -4,7 +4,7 @@
 using namespace std;
 struct Node
 {
-    Business data;
+    Branch data;
     Node* next;
 };
 class LinkedList
@@ -13,17 +13,18 @@ private:
     Node* head;
 public:
     LinkedList();
-    void insertBusiness(Business b);
-    void displayBusinesses();
-    bool searchBusiness(int id);
-    void deleteBusiness(int id);
+    void insertBranch(Branch b);
+    void displayBranches();
+    void displayBranchesOfBusiness(int id);
+    bool searchBranch(int id);
+    void deleteBranch(int id);
     ~LinkedList();
 };
 LinkedList::LinkedList()
 {
     head = NULL;
 }
-void LinkedList::insertBusiness(Business b)
+void LinkedList::insertBranch(Branch b)
 {
     Node* newNode = new Node;
     newNode->data = b;
@@ -41,77 +42,98 @@ void LinkedList::insertBusiness(Business b)
         }
         temp->next = newNode;
     }
-    cout << "Business added successfully!" << endl;
+    cout << "Branch added successfully!" << endl;
 }
-void LinkedList::displayBusinesses()
+void LinkedList::displayBranches()
 {
     if (head == NULL)
     {
-        cout << "No businesses found." << endl;
+        cout << "No branches found." << endl;
         return;
     }
     Node* temp = head;
     while (temp != NULL)
     {
+        cout << "\nBranch ID: " << temp->data.branchID;
         cout << "\nBusiness ID: " << temp->data.businessID;
-        cout << "\nBusiness Name: " << temp->data.businessName;
-        cout << "\nOwner Name: " << temp->data.ownerName;
-        cout << "\nBusiness Type: " << temp->data.businessType;
         cout << "\nZone: " << temp->data.zone;
         cout << "\nMarket: " << temp->data.market;
         cout << "\nTotal Tax: " << temp->data.totalTax;
-        cout << "\nPaid Tax: " << temp->data.paidTax;
-        cout << "\nRemaining Tax: " << temp->data.getRemainingTax();
         cout << "\n-----------------------------" << endl;
         temp = temp->next;
     }
 }
-bool LinkedList::searchBusiness(int id)
+void LinkedList::displayBranchesOfBusiness(int id)
 {
     Node* temp = head;
+    bool found = false;
     while (temp != NULL)
     {
         if (temp->data.businessID == id)
         {
-            cout << "\nBusiness Found!";
-            cout << "\nBusiness Name: " << temp->data.businessName;
-            cout << "\nOwner Name: " << temp->data.ownerName << endl;
+            cout << "\nBranch ID: " << temp->data.branchID;
+            cout << "\nZone: " << temp->data.zone;
+            cout << "\nMarket: " << temp->data.market;
+            cout << "\nTotal Tax: " << temp->data.totalTax;
+            cout << "\n-----------------------------" << endl;
+            found = true;
+        }
+        temp = temp->next;
+    }
+    if (!found)
+    {
+        cout << "No branches found for this business." << endl;
+    }
+}
+bool LinkedList::searchBranch(int id)
+{
+    Node* temp = head;
+    while (temp != NULL)
+    {
+        if (temp->data.branchID == id)
+        {
+            cout << "\nBranch Found!";
+            cout << "\nBranch ID: " << temp->data.branchID;
+            cout << "\nBusiness ID: " << temp->data.businessID;
+            cout << "\nZone: " << temp->data.zone;
+            cout << "\nMarket: " << temp->data.market;
+            cout << "\nTotal Tax: " << temp->data.totalTax << endl;
             return true;
         }
         temp = temp->next;
     }
-    cout << "Business not found." << endl;
+    cout << "Branch not found." << endl;
     return false;
 }
-void LinkedList::deleteBusiness(int id)
+void LinkedList::deleteBranch(int id)
 {
     if (head == NULL)
     {
-        cout << "No businesses available." << endl;
+        cout << "No branches available." << endl;
         return;
     }
-    if (head->data.businessID == id)
+    if (head->data.branchID == id)
     {
         Node* temp = head;
         head = head->next;
         delete temp;
-        cout << "Business deleted successfully!" << endl;
+        cout << "Branch deleted successfully!" << endl;
         return;
     }
     Node* temp = head;
     while (temp->next != NULL)
     {
-        if (temp->next->data.businessID == id)
+        if (temp->next->data.branchID == id)
         {
             Node* deleteNode = temp->next;
             temp->next = deleteNode->next;
             delete deleteNode;
-            cout << "Business deleted successfully!" << endl;
+            cout << "Branch deleted successfully!" << endl;
             return;
         }
         temp = temp->next;
     }
-    cout << "Business not found." << endl;
+    cout << "Branch not found." << endl;
 }
 LinkedList::~LinkedList()
 {

@@ -8,12 +8,12 @@ struct Business
     string businessName;
     string ownerName;
     string businessType;
+};
+struct Branch
+{
+    int branchID;
+    int businessID;
     string zone;
     string market;
     double totalTax;
-    double paidTax;
-    double getRemainingTax()
-    {
-        return totalTax - paidTax;
-    }
 };
