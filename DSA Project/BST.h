@@ -72,9 +72,14 @@ public:
     {
         root = NULL;
     }
-    void insertID(int id)
+    bool insertID(int id)
     {
+        if (searchID(id))
+        {
+            return false;
+        }
         root = insert(root, id);
+        return true;
     }
     bool searchID(int id)
     {
