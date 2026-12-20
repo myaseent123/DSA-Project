@@ -17,3 +17,12 @@ struct Branch
     string market;
     double totalTax;
 };
+struct Payment
+{
+    int paymentID;
+    int branchID;
+    double amountPaid;
+    string paymentDate;
+    int quarter;
+    int year;
+};

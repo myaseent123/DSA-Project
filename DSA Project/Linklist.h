@@ -2,146 +2,245 @@
 #include <iostream>
 #include "Business.h"
 using namespace std;
-struct Node
+struct BusinessNode
+{
+    Business data;
+    BusinessNode* next;
+};
+struct BranchNode
 {
     Branch data;
-    Node* next;
+    BranchNode* next;
 };
-class LinkedList
+struct PaymentNode
+{
+    Payment data;
+    PaymentNode* next;
+};
+class BusinessLinkedList
 {
 private:
-    Node* head;
+    BusinessNode* head;
 public:
-    LinkedList();
-    void insertBranch(Branch b);
-    void displayBranches();
-    void displayBranchesOfBusiness(int id);
-    bool searchBranch(int id);
-    void deleteBranch(int id);
-    ~LinkedList();
-};
-LinkedList::LinkedList()
-{
-    head = NULL;
-}
-void LinkedList::insertBranch(Branch b)
-{
-    Node* newNode = new Node;
-    newNode->data = b;
-    newNode->next = NULL;
-    if (head == NULL)
+    BusinessLinkedList()
     {
-        head = newNode;
+        head = NULL;
     }
-    else
+    void insertBusiness(Business b)
     {
-        Node* temp = head;
-        while (temp->next != NULL)
+        BusinessNode* newNode = new BusinessNode;
+        newNode->data = b;
+        newNode->next = NULL;
+        if (head == NULL)
         {
+            head = newNode;
+        }
+        else
+        {
+            BusinessNode* temp = head;
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
+    Business* searchBusiness(int id)
+    {
+        BusinessNode* temp = head;
+        while (temp != NULL)
+        {
+            if (temp->data.businessID == id)
+            {
+                return &temp->data;
+            }
             temp = temp->next;
         }
-        temp->next = newNode;
+        return NULL;
     }
-    cout << "Branch added successfully!" << endl;
-}
-void LinkedList::displayBranches()
-{
-    if (head == NULL)
+    void displayBusinesses()
     {
-        cout << "No branches found." << endl;
-        return;
-    }
-    Node* temp = head;
-    while (temp != NULL)
-    {
-        cout << "\nBranch ID: " << temp->data.branchID;
-        cout << "\nBusiness ID: " << temp->data.businessID;
-        cout << "\nZone: " << temp->data.zone;
-        cout << "\nMarket: " << temp->data.market;
-        cout << "\nTotal Tax: " << temp->data.totalTax;
-        cout << "\n-----------------------------" << endl;
-        temp = temp->next;
-    }
-}
-void LinkedList::displayBranchesOfBusiness(int id)
-{
-    Node* temp = head;
-    bool found = false;
-    while (temp != NULL)
-    {
-        if (temp->data.businessID == id)
+        BusinessNode* temp = head;
+        while (temp != NULL)
         {
-            cout << "\nBranch ID: " << temp->data.branchID;
-            cout << "\nZone: " << temp->data.zone;
-            cout << "\nMarket: " << temp->data.market;
-            cout << "\nTotal Tax: " << temp->data.totalTax;
-            cout << "\n-----------------------------" << endl;
-            found = true;
+            cout << "\nBusiness ID: " << temp->data.businessID;
+            cout << "\nName: " << temp->data.businessName;
+            cout << "\nOwner: " << temp->data.ownerName;
+            cout << "\nType: " << temp->data.businessType;
+            cout << "\n----------------------";
+            temp = temp->next;
         }
-        temp = temp->next;
     }
-    if (!found)
+    BusinessNode* getHead()
     {
-        cout << "No branches found for this business." << endl;
+        return head;
     }
-}
-bool LinkedList::searchBranch(int id)
-{
-    Node* temp = head;
-    while (temp != NULL)
+    ~BusinessLinkedList()
     {
-        if (temp->data.branchID == id)
+        BusinessNode* temp;
+        while (head != NULL)
         {
-            cout << "\nBranch Found!";
+            temp = head;
+            head = head->next;
+            delete temp;
+        }
+    }
+};
+class BranchLinkedList
+{
+private:
+    BranchNode* head;
+public:
+    BranchLinkedList()
+    {
+        head = NULL;
+    }
+    void insertBranch(Branch b)
+    {
+        BranchNode* newNode = new BranchNode;
+        newNode->data = b;
+        newNode->next = NULL;
+        if (head == NULL)
+        {
+            head = newNode;
+        }
+        else
+        {
+            BranchNode* temp = head;
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
+    Branch* searchBranch(int id)
+    {
+        BranchNode* temp = head;
+        while (temp != NULL)
+        {
+            if (temp->data.branchID == id)
+            {
+                return &temp->data;
+            }
+            temp = temp->next;
+        }
+        return NULL;
+    }
+    void displayBranches()
+    {
+        BranchNode* temp = head;
+        while (temp != NULL)
+        {
             cout << "\nBranch ID: " << temp->data.branchID;
             cout << "\nBusiness ID: " << temp->data.businessID;
             cout << "\nZone: " << temp->data.zone;
             cout << "\nMarket: " << temp->data.market;
-            cout << "\nTotal Tax: " << temp->data.totalTax << endl;
-            return true;
+            cout << "\nTotal Tax: " << temp->data.totalTax;
+            cout << "\n----------------------";
+            temp = temp->next;
         }
-        temp = temp->next;
     }
-    cout << "Branch not found." << endl;
-    return false;
-}
-void LinkedList::deleteBranch(int id)
-{
-    if (head == NULL)
+    void displayBranchesOfBusiness(int id)
     {
-        cout << "No branches available." << endl;
-        return;
-    }
-    if (head->data.branchID == id)
-    {
-        Node* temp = head;
-        head = head->next;
-        delete temp;
-        cout << "Branch deleted successfully!" << endl;
-        return;
-    }
-    Node* temp = head;
-    while (temp->next != NULL)
-    {
-        if (temp->next->data.branchID == id)
+        BranchNode* temp = head;
+        while (temp != NULL)
         {
-            Node* deleteNode = temp->next;
-            temp->next = deleteNode->next;
-            delete deleteNode;
-            cout << "Branch deleted successfully!" << endl;
-            return;
+            if (temp->data.businessID == id)
+            {
+                cout << "\nBranch ID: " << temp->data.branchID;
+                cout << "\nZone: " << temp->data.zone;
+                cout << "\nMarket: " << temp->data.market;
+                cout << "\nTotal Tax: " << temp->data.totalTax;
+                cout << "\n----------------------";
+            }
+            temp = temp->next;
         }
-        temp = temp->next;
     }
-    cout << "Branch not found." << endl;
-}
-LinkedList::~LinkedList()
-{
-    Node* temp;
-    while (head != NULL)
+    BranchNode* getHead()
     {
-        temp = head;
-        head = head->next;
-        delete temp;
+        return head;
     }
-}
+    ~BranchLinkedList()
+    {
+        BranchNode* temp;
+        while (head != NULL)
+        {
+            temp = head;
+            head = head->next;
+            delete temp;
+        }
+    }
+};
+class PaymentLinkedList
+{
+private:
+    PaymentNode* head;
+public:
+    PaymentLinkedList()
+    {
+        head = NULL;
+    }
+    void insertPayment(Payment p)
+    {
+        PaymentNode* newNode = new PaymentNode;
+        newNode->data = p;
+        newNode->next = NULL;
+        if (head == NULL)
+        {
+            head = newNode;
+        }
+        else
+        {
+            PaymentNode* temp = head;
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+            temp->next = newNode;
+        }
+    }
+    void displayPayments()
+    {
+        PaymentNode* temp = head;
+        while (temp != NULL)
+        {
+            cout << "\nPayment ID: " << temp->data.paymentID;
+            cout << "\nBranch ID: " << temp->data.branchID;
+            cout << "\nAmount Paid: " << temp->data.amountPaid;
+            cout << "\nPayment Date: " << temp->data.paymentDate;
+            cout << "\nQuarter: " << temp->data.quarter;
+            cout << "\nYear: " << temp->data.year;
+            cout << "\n----------------------";
+            temp = temp->next;
+        }
+    }
+    double getTotalPaidForBranch(int id)
+    {
+        double total = 0;
+        PaymentNode* temp = head;
+        while (temp != NULL)
+        {
+            if (temp->data.branchID == id)
+            {
+                total += temp->data.amountPaid;
+            }
+            temp = temp->next;
+        }
+        return total;
+    }
+    PaymentNode* getHead()
+    {
+        return head;
+    }
+    ~PaymentLinkedList()
+    {
+        PaymentNode* temp;
+        while (head != NULL)
+        {
+            temp = head;
+            head = head->next;
+            delete temp;
+        }
+    }
+};
