@@ -132,6 +132,7 @@
     <ClInclude Include="Linklist.h" />
     <ClInclude Include="MergeSort.h" />
     <ClInclude Include="Queue.h" />
+    <ClInclude Include="TaxManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
