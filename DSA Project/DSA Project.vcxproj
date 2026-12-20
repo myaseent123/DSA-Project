@@ -131,6 +131,7 @@
     <ClInclude Include="BusinessManager.h" />
     <ClInclude Include="Linklist.h" />
     <ClInclude Include="MergeSort.h" />
+    <ClInclude Include="PermitManager.h" />
     <ClInclude Include="Queue.h" />
     <ClInclude Include="TaxManager.h" />
   </ItemGroup>

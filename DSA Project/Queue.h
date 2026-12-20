@@ -23,6 +23,7 @@ public:
     bool isEmpty();
     void enqueueBusiness(Business b);
     void enqueueBranch(Branch b);
+    bool peek(Application& app);
     bool dequeue(Application& app);
     void displayApplications();
     ~PermitQueue();
@@ -75,6 +76,15 @@ void PermitQueue::enqueueBranch(Branch b)
         rear = newNode;
     }
     cout << "Branch application added successfully!" << endl;
+}
+bool PermitQueue::peek(Application& app)
+{
+    if (isEmpty())
+    {
+        return false;
+    }
+    app = front->data;
+    return true;
 }
 bool PermitQueue::dequeue(Application& app)
 {

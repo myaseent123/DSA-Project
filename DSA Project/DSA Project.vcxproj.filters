@@ -41,5 +41,8 @@
     <ClInclude Include="TaxManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PermitManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
