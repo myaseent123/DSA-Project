@@ -90,4 +90,12 @@ public:
     {
         businessTree.displayIDs();
     }
+    BusinessNode* getBusinessListHead()
+    {
+        return businesses.getHead();
+    }
+    BranchNode* getBranchListHead()
+    {
+        return branches.getHead();
+    }
 };
