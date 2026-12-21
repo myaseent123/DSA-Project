@@ -14,20 +14,16 @@ using namespace std;
 
 int main()
 {
-    // Creating Data Structures
     BusinessLinkedList businesses;
     BranchLinkedList branches;
     PaymentLinkedList payments;
     BST businessTree;
     PermitQueue permitQueue;
-
-    // Creating Managers
     BusinessManager businessManager(businesses, branches, businessTree);
     TaxManager taxManager(branches, payments);
     PermitManager permitManager(permitQueue, businessManager);
     FileManager fileManager(businessManager, payments);
 
-    // Loading Previous Data
     fileManager.loadData();
 
     int choice;
