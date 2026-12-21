@@ -1,0 +1,8 @@
+1001|101|Zone 1|Main Market|50000
+1002|101|Zone 2|College Road|45000
+1003|102|Zone 1|Central Market|60000
+1004|102|Zone 3|Commercial Area|55000
+1005|103|Zone 2|University Road|25000
+1006|103|Zone 4|Bus Terminal|30000
+1007|104|Zone 1|Book Street|40000
+1008|105|Zone 3|Food Street|20000

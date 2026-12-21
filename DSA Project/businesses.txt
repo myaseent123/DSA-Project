@@ -1,0 +1,5 @@
+101|City Mart|Ali Khan|Permanent Shop
+102|Fresh Basket|Ahmed Raza|Permanent Shop
+103|Quick Wheels|Usman Tariq|Mobile Cart
+104|Book Corner|Hassan Malik|Permanent Shop
+105|Street Bites|Bilal Ahmed|Fixed Street Cart
